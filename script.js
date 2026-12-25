@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Resume Button Interaction (Figma Pressed State & Modal View)
+  // 3. Resume Button Interaction (Figma Pressed State; opens original PDF in new tab)
   const resumeBtn = document.getElementById('resumeBtn');
   if (resumeBtn) {
     resumeBtn.addEventListener('mousedown', () => {
@@ -117,9 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
     resumeBtn.addEventListener('mouseup', () => {
       resumeBtn.classList.remove('pressed');
     });
-    resumeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openResumeModal();
+    resumeBtn.addEventListener('mouseleave', () => {
+      resumeBtn.classList.remove('pressed');
     });
   }
 

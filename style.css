@@ -413,9 +413,9 @@ img, svg {
   z-index: 1;
 }
 
-/* Image 2: REAL ME (Hover / Active) */
+/* Image 2: MARK OYSTER (IV YEAR) (Hover / Active) */
 .profile-img-real {
-  object-position: center center;
+  object-position: center 20%;
   opacity: 0;
   transform: scale(1.05);
   z-index: 2;
@@ -1166,6 +1166,7 @@ img, svg {
 .mail-link {
   text-decoration: none;
   border-bottom: 1px dashed var(--text-primary);
+  cursor: pointer;
   transition: var(--transition-smooth);
 }
 
@@ -1985,6 +1986,52 @@ body.theme-aurora .card-badge {
   color: #ffffff;
 }
 
+body.theme-aurora .project-image-tile {
+  border-color: rgba(233, 213, 255, 0.3);
+  background-color: #0b081b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-aurora .tile-hover-overlay {
+  background-color: rgba(15, 10, 34, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.theme-aurora .overlay-meta {
+  color: #E9D5FF;
+}
+
+body.theme-aurora .overlay-action {
+  color: #67E8F9;
+  border-bottom-color: #67E8F9;
+}
+
+body.theme-aurora .project-date {
+  color: #67E8F9;
+}
+
+body.theme-aurora .project-highlights li {
+  color: #E9D5FF;
+}
+
+body.theme-aurora .project-highlights li::before {
+  color: #67E8F9;
+}
+
+body.theme-aurora .tech-tag {
+  color: #E9D5FF;
+  background-color: rgba(124, 58, 237, 0.22);
+  border-color: rgba(233, 213, 255, 0.3);
+  transition: var(--transition-smooth);
+}
+
+body.theme-aurora .tech-tag:hover {
+  color: #FFFFFF;
+  background-color: rgba(124, 58, 237, 0.45);
+  border-color: #67E8F9;
+}
+
 body.theme-aurora .project-details-btn {
   border-bottom-color: rgba(255, 255, 255, 0.5);
 }
@@ -2089,23 +2136,76 @@ body.theme-aurora .send-message-btn:hover {
 /* Modal & Toast */
 body.theme-aurora .modal-dialog {
   background-color: #110c22;
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(233, 213, 255, 0.25);
   color: #ffffff;
 }
 
 body.theme-aurora .modal-close,
 body.theme-aurora .modal-title,
-body.theme-aurora .modal-subtitle,
+body.theme-aurora .modal-section h3,
 body.theme-aurora .modal-body,
 body.theme-aurora .modal-list li,
-body.theme-aurora .modal-metrics {
-  color: #ffffff;
+body.theme-aurora .modal-metrics,
+body.theme-aurora .modal-resume-view .resume-name,
+body.theme-aurora .resume-heading,
+body.theme-aurora .resume-item-header {
+  color: #FFFFFF;
+}
+
+body.theme-aurora .modal-subtitle,
+body.theme-aurora .modal-section p,
+body.theme-aurora .modal-highlights li,
+body.theme-aurora .modal-resume-view .resume-contact,
+body.theme-aurora .modal-resume-view .resume-objective,
+body.theme-aurora .resume-block p,
+body.theme-aurora .resume-item p,
+body.theme-aurora .resume-item-header span {
+  color: #E9D5FF;
+}
+
+body.theme-aurora .modal-highlights li::before {
+  color: #67E8F9;
+}
+
+body.theme-aurora .modal-highlights li strong,
+body.theme-aurora .resume-block p strong,
+body.theme-aurora .resume-item p strong {
+  color: #FFFFFF;
+}
+
+body.theme-aurora .modal-divider,
+body.theme-aurora .resume-heading,
+body.theme-aurora .resume-actions {
+  border-color: rgba(233, 213, 255, 0.2);
+}
+
+body.theme-aurora .modal-metrics-box {
+  background-color: rgba(103, 232, 249, 0.08);
+  border-color: rgba(103, 232, 249, 0.38);
+}
+
+body.theme-aurora .modal-metrics-box strong {
+  color: #E9D5FF;
+}
+
+body.theme-aurora .modal-metrics-box p {
+  color: #67E8F9;
 }
 
 body.theme-aurora .modal-tag {
   background-color: rgba(124, 58, 237, 0.35);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #67E8F9;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+}
+
+body.theme-aurora .resume-print-btn {
+  background-color: #7c3aed;
+  color: #FFFFFF;
+}
+
+body.theme-aurora .resume-print-btn:hover {
+  background-color: #8a5cff;
+  color: #FFFFFF;
 }
 
 body.theme-aurora .toast-notification {

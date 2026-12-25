@@ -1,0 +1,278 @@
+# John Doe — Portfolio Design
+
+## Source and scope
+
+- Source: https://www.figma.com/design/6wLhETGgYEygiDoNkHWxK0?node-id=0-3
+- Page: Page 1
+- Desktop canvas: **1440 × 3984 px**
+- This document describes the existing visual design, content, and supporting components.
+- Measurements are in pixels relative to the desktop canvas.
+- Navigation behavior and responsive layouts are not confirmed.
+
+## Overview
+
+A single-page product designer portfolio with a warm pale-yellow background, dark navy typography, oversized section headings, and generous vertical whitespace.
+
+Page structure:
+
+1. Header
+2. Hero introduction
+3. About and timeline
+4. Selected work
+5. Contact
+
+## Color palette
+
+| Role | Color | Usage |
+| --- | --- | --- |
+| Background | #FBF8CC | Full-page background |
+| Primary text | #03045E | Navigation, hero title, body copy, dates, social icons |
+| Olive accent | #474306 | Resume outline and label, portrait outline, decorations |
+| Yellow accent | #F5EE84 | Resume backing shape and image fallback fills |
+| Section headings | Approximately #F7F197 | “about.”, “work.”, and “contact.” |
+
+These are observed fill colors, not confirmed named design tokens.
+
+## Typography
+
+All inspected text uses **Poppins**, with zero letter spacing.
+
+| Use | Weight/style | Size | Line height |
+| --- | --- | --- | --- |
+| Hero title | ExtraBold | 100 px | 116 px |
+| Section headings | ExtraBold | 100 px | 116 px |
+| Hero introduction and location | Medium | 28 px | Auto |
+| Brand name | SemiBold | 24 px | Auto |
+| Main body and contact details | Regular | 24 px | 44 px |
+| Timeline date ranges | SemiBold | 24 px | 40 px |
+| Project titles | SemiBold | 24 px | 44 px |
+| Navigation | Regular | 18 px | Auto |
+| Project descriptions | Regular | 18 px | 32 px |
+| Project dates | Italic | 15 px | 44 px |
+| Resume label | Regular | 20 px | Auto |
+| Alternate project-state title | SemiBold | 40 px | 50 px |
+
+## 1. Header
+
+### Content
+
+- Brand: **MARK OYSTER**
+- Navigation:
+  - Home
+  - About
+  - Work
+- Social icons:
+  - LInkedin
+  - Instagram
+  - github
+  
+
+### Layout
+
+- Brand position: x = 97, y = 34.
+- Navigation begins near x = 582, y = 37.
+- Social icons occupy approximately x = 1201–1337.
+- All header text and icons use the navy foreground color.
+
+## 2. Hero
+
+Two-column composition with introductory text on the left and a portrait on the right.
+
+### Exact copy
+
+Hello, I’m John,
+
+Product Designer
+
+based in Netherland.
+
+### Layout
+
+| Element | Position | Dimensions |
+| --- | --- | --- |
+| Introduction | x = 97, y = 288 | 211 × 42 px |
+| Title | x = 97, y = 329 | 616 × 232 px |
+| Location | x = 97, y = 571 | 294 × 42 px |
+| Resume action | x = 97, y = 650 | 164 × 68 px overall |
+| Portrait composition | x = 831, y = 191 | 506 × 509 px overall |
+
+### Visual treatment
+
+- “Product Designer” wraps onto two lines.
+- Portrait uses a near-circular irregular mask.
+- A thin olive outline is offset from the portrait.
+- Diagonal strokes decorate the lower-left edge.
+- Plus-shaped decorations appear near the upper-right edge.
+- Resume uses an outlined rectangle with an offset yellow backing shape.
+
+“Netherland” is preserved exactly as authored.
+
+## 3. About
+
+### Heading
+
+about.
+
+### Layout
+
+- Heading position: x = 97, y = 989.
+- Introductory paragraph: x = 97, y = 1137.
+- Introductory paragraph dimensions: 900 × 132 px.
+- Timeline text begins at x = 384.
+- Each timeline text group measures 900 × 182 px.
+- Navy circular bullets measure 13 × 13 px and begin at x = 353.
+
+### Timeline
+
+| Entry | Exact date label | Top position |
+| --- | --- | --- |
+| 1 | 2014-2018 | y = 1414 |
+| 2 | 2018-2020 | y = 1676 |
+| 3 | 2020 - Present | y = 1938 |
+
+Each date heading sits above its paragraph with approximately 10 px between the text boxes.
+
+The About introduction and all three timeline entries use the shared main paragraph below.
+
+## 4. Work
+
+### Heading
+
+work.
+
+### Layout
+
+- Heading position: x = 97, y = 2303.
+- Introductory paragraph: x = 97, y = 2451.
+- Introductory paragraph dimensions: 900 × 132 px.
+- Two project cards appear side by side.
+- Each image measures 560 × 400 px.
+- Horizontal gap between image columns: 120 px.
+
+### Project cards
+
+| Property | Left project | Right project |
+| --- | --- | --- |
+| Image position | x = 97, y = 2707 | x = 777, y = 2707 |
+| Image dimensions | 560 × 400 px | 560 × 400 px |
+| Image content | Person sketching/designing at a desk | Laptop with colorful design imagery |
+| Date position | x = 97, y = 3107 | x = 777, y = 3107 |
+| Date | November 24, 2019 | November 24, 2019 |
+| Title position | x = 97, y = 3151 | x = 777, y = 3151 |
+| Title | Some Case Study | Some Case Study |
+| Description position | x = 97, y = 3195 | x = 777, y = 3195 |
+| Description dimensions | 560 × 96 px | 560 × 96 px |
+
+Both projects use the shared project description below.
+
+## 5. Contact
+
+### Heading
+
+contact.
+
+### Layout
+
+- Heading position: x = 97, y = 3415.
+- Left image position: x = 97, y = 3580.
+- Image dimensions: 440 × 314 px.
+- Image depicts gold-toned stationery and pens on paper.
+- Right text column begins at x = 596.
+- Gap between image and text column: 59 px.
+- Introductory paragraph position: x = 596, y = 3572.
+- Introductory paragraph dimensions: 640 × 176 px.
+
+### Exact contact details
+
+| Text | Position |
+| --- | --- |
+| johndoe@mail.com | x = 596, y = 3769 |
+| twitter.com/johndoe | x = 596, y = 3813 |
+| behance.com/johndoe | x = 596, y = 3857 |
+
+Contact details use consecutive 44 px lines.
+
+## Reusable copy
+
+### Main paragraph
+
+Used in the About introduction, all three timeline entries, Work introduction, and Contact introduction:
+
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Amet vulputate tristique quam felis. Id phasellus dui orci vulputate consequat nulla proin. Id sit scelerisque neque, proin bibendum diam.
+
+### Project description
+
+Used in both project cards:
+
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sed aliquam sollicitudin rhoncus morbi. Tincidunt quam sem elit a convallis. Eget ipsum, velit vitae eu nunc, consequat, at.
+
+## Supporting components
+
+### Resume button
+
+- Variant property: Property 1.
+- Variant values:
+  - Default
+  - Variant2
+- Overall dimensions: 164 × 68 px.
+- Label: Resume.
+
+#### Default appearance
+
+- Outlined rectangle: 158 × 61 px.
+- Stroke: 1 px, olive.
+- Corner radius: 6 px.
+- Yellow backing shape offset by 6 px horizontally and 7 px vertically.
+
+#### Alternate appearance
+
+- Outline moves to the backing shape’s offset position.
+- Label shifts down and right.
+- The result has a pressed-looking visual treatment.
+
+The appearance does not confirm the actual interaction trigger.
+
+### Project image tile
+
+- Variant property: Property 1.
+- Variant values:
+  - Default
+  - Variant2
+- Dimensions: 560 × 400 px.
+
+#### Default appearance
+
+Full-bleed project photograph.
+
+#### Alternate appearance
+
+- Opaque olive layer covers the photograph.
+- Centered pale-yellow text: Some Case Study.
+- Text box dimensions: 239 × 100 px.
+- Typography: Poppins SemiBold, 40 px, 50 px line height.
+
+Hover, click, and transition behavior are not established by the visual variant alone.
+
+## Images and icons
+
+| Asset | Rendered dimensions | Treatment |
+| --- | --- | --- |
+| Hero portrait | Approximately 493 × 493 px visible image | Irregular rounded mask, offset outline, olive decorations |
+| Left project photograph | 560 × 400 px | Rectangular image fill |
+| Right project photograph | 560 × 400 px | Rectangular image fill |
+| Contact photograph | 440 × 314 px | Rectangular image fill |
+| Medium icon | Approximately 26 × 15 px | Navy vector |
+| Behance icon | Approximately 26 × 16 px | Navy vector |
+| Twitter icon | Approximately 26 × 18 px | Navy vector |
+
+Image assets are present in the design but are not bundled with this document.
+
+## Handoff boundaries
+
+- The desktop composition uses positioned layers rather than auto layout.
+- Mobile layouts, breakpoints, and responsive behavior are not specified.
+- Header labels suggest section navigation, but destinations and prototype behavior were not inspected.
+- The Resume destination or downloadable asset is not specified.
+- Project destinations and social-link targets should be confirmed rather than inferred.
+- Placeholder paragraphs, generic project titles, and contact details are preserved exactly.
+- No changes were made to the design.
