@@ -1727,12 +1727,18 @@ img, svg {
 
 .gradient-text__content {
   display: inline-block;
+  max-width: 100%;
   background-image: var(--gt-gradient, linear-gradient(90deg, #5227FF, #FF9FFC, #B497CF, #40ffaa, #4079ff, #ffd93d, #ff6b6b));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  text-shadow: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  overflow-wrap: break-word;
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;

@@ -85,13 +85,11 @@
     const isDesktop = window.matchMedia?.('(min-width: 1024px)').matches ?? true;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    // On mobile/tablet or reduced-motion, paint a crisp static gradient once with
-    // zero requestAnimationFrame loops and no GPU-expensive blur glow layer.
+    // On mobile/tablet or reduced-motion, CSS handles the smooth 7-color gradient
+    // with zero requestAnimationFrame loops and no GPU-expensive blur glow layer.
     if (!isDesktop || reduce) {
-      root.style.setProperty(
-        '--gt-gradient',
-        `linear-gradient(${settings.angle}deg, ${settings.colors.join(', ')})`
-      );
+      root.dataset.gtInitialized = 'static';
+      root.style.removeProperty('--gt-gradient');
       return;
     }
 
@@ -241,8 +239,20 @@
   }
 
   function initAllGradientTexts() {
+    const isDesktop = window.matchMedia?.('(min-width: 1024px)').matches ?? true;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const elements = document.querySelectorAll('.gradient-text');
-    elements.forEach(initGradientTextElement);
+    elements.forEach((el) => {
+      if (isDesktop && !reduce && el.dataset.gtInitialized === 'static') {
+        delete el.dataset.gtInitialized;
+      }
+      initGradientTextElement(el);
+    });
+  }
+
+  const desktopMq = window.matchMedia?.('(min-width: 1024px)');
+  if (desktopMq?.addEventListener) {
+    desktopMq.addEventListener('change', initAllGradientTexts);
   }
 
   if (document.readyState === 'loading') {

@@ -52,17 +52,66 @@
 
 .gradient-text__content {
   display: inline-block;
+  max-width: 100%;
   background-image: var(--gt-gradient, linear-gradient(90deg, #5227FF, #FF9FFC, #B497CF, #40ffaa, #4079ff, #ffd93d, #ff6b6b));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  text-shadow: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  overflow-wrap: break-word;
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
   letter-spacing: inherit;
+}
+
+@keyframes gtFlowMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Lightweight GPU-friendly animated gradient on mobile & tablet (< 1024px) */
+@media (max-width: 1023px) {
+  .gradient-text__content {
+    background-image: linear-gradient(
+      90deg,
+      #5227FF,
+      #FF9FFC,
+      #B497CF,
+      #40ffaa,
+      #4079ff,
+      #ffd93d,
+      #ff6b6b,
+      #5227FF
+    );
+    background-size: 300% 100%;
+    animation: gtFlowMove 8s ease-in-out infinite;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text__content {
+    animation: none !important;
+    background-size: 100% 100%;
+    background-position: 0% 50%;
+  }
 }
 
 .gradient-text__glow {
