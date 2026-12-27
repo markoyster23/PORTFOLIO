@@ -2889,5 +2889,423 @@ body.theme-aurora .cert-view-btn:hover {
   }
 }
 
+/* ==========================================================================
+   11. Interactive Engineering Skills Explorer
+   ========================================================================== */
+.skills-explorer-hint {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4c1d95;
+  opacity: 0.85;
+  margin: -30px 0 36px;
+}
+
+body.theme-aurora .skills-explorer-hint {
+  color: #E9D5FF;
+  opacity: 0.9;
+}
+
+.skill-badge--interactive {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  user-select: none;
+}
+
+.skill-badge--interactive::after {
+  content: '↗';
+  font-size: 11px;
+  opacity: 0.55;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.skill-badge--interactive:hover::after,
+.skill-badge--interactive:focus-visible::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.skill-badge--interactive:focus-visible {
+  outline: 2px solid #67E8F9;
+  outline-offset: 2px;
+}
+
+/* Explorer Backdrop & Dialog */
+.skill-explorer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(10, 6, 22, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.skill-explorer-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.skill-explorer-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 32px;
+  border-radius: 16px;
+  background-color: var(--bg-color);
+  border: 1.5px solid rgba(76, 29, 149, 0.28);
+  color: #4c1d95;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-explorer-backdrop.active .skill-explorer-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.skill-explorer-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 29, 149, 0.25);
+  background-color: rgba(245, 238, 132, 0.4);
+  color: #4c1d95;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.skill-explorer-close:hover {
+  background-color: #4c1d95;
+  color: #ffffff;
+}
+
+.se-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-right: 44px;
+}
+
+.se-category-pill,
+.se-tag-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.se-category-pill {
+  background-color: rgba(76, 29, 149, 0.12);
+  color: #4c1d95;
+  border: 1px solid rgba(76, 29, 149, 0.22);
+}
+
+.se-tag-pill {
+  background-color: rgba(76, 29, 149, 0.06);
+  color: #4c1d95;
+  border: 1px dashed rgba(76, 29, 149, 0.3);
+}
+
+.se-title {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  color: #4c1d95;
+}
+
+.se-overview {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4c1d95;
+  margin-bottom: 22px;
+}
+
+.se-subheading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+  color: #4c1d95;
+}
+
+.se-flow-section {
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: rgba(76, 29, 149, 0.06);
+  border: 1px solid rgba(76, 29, 149, 0.18);
+}
+
+.se-flow-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.se-flow-node {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #4c1d95;
+  border: 1px solid rgba(76, 29, 149, 0.25);
+}
+
+.se-flow-arrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4c1d95;
+}
+
+.se-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.se-panel {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: rgba(245, 238, 132, 0.26);
+  border: 1px solid rgba(76, 29, 149, 0.18);
+}
+
+.se-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.se-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4c1d95;
+}
+
+.se-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #4c1d95;
+}
+
+.se-related-section {
+  margin-bottom: 20px;
+}
+
+.se-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.se-related-chip {
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 29, 149, 0.26);
+  background-color: rgba(76, 29, 149, 0.08);
+  color: #4c1d95;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.se-related-chip:hover:not(.is-static) {
+  background-color: #4c1d95;
+  color: #ffffff;
+}
+
+.se-related-chip.is-static {
+  cursor: default;
+}
+
+.se-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(76, 29, 149, 0.22);
+  gap: 12px;
+}
+
+.se-nav-btn {
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(76, 29, 149, 0.28);
+  background-color: transparent;
+  color: #4c1d95;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.se-nav-btn:hover {
+  background-color: #4c1d95;
+  color: #ffffff;
+}
+
+.se-position {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4c1d95;
+  opacity: 0.75;
+}
+
+/* Aurora Theme Overrides for Engineering Skills Explorer */
+body.theme-aurora .skill-explorer-backdrop {
+  background-color: rgba(4, 2, 12, 0.78);
+}
+
+body.theme-aurora .skill-explorer-dialog {
+  background-color: #110c22;
+  border-color: rgba(233, 213, 255, 0.25);
+  color: #FFFFFF;
+}
+
+body.theme-aurora .skill-explorer-close {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(233, 213, 255, 0.28);
+  color: #FFFFFF;
+}
+
+body.theme-aurora .skill-explorer-close:hover {
+  background-color: #7c3aed;
+  border-color: #a78bfa;
+}
+
+body.theme-aurora .se-category-pill {
+  background-color: rgba(124, 58, 237, 0.3);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #FFFFFF;
+}
+
+body.theme-aurora .se-tag-pill {
+  background-color: rgba(103, 232, 249, 0.1);
+  border-color: rgba(103, 232, 249, 0.4);
+  color: #67E8F9;
+}
+
+body.theme-aurora .se-title,
+body.theme-aurora .se-subheading {
+  color: #FFFFFF;
+}
+
+body.theme-aurora .se-overview,
+body.theme-aurora .se-list li,
+body.theme-aurora .se-position {
+  color: #E9D5FF;
+}
+
+body.theme-aurora .se-list li::before,
+body.theme-aurora .se-flow-arrow {
+  color: #67E8F9;
+}
+
+body.theme-aurora .se-flow-section {
+  background-color: rgba(103, 232, 249, 0.06);
+  border-color: rgba(103, 232, 249, 0.28);
+}
+
+body.theme-aurora .se-flow-node {
+  background-color: rgba(22, 16, 44, 0.9);
+  border-color: rgba(167, 139, 250, 0.42);
+  color: #FFFFFF;
+}
+
+body.theme-aurora .se-panel {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(233, 213, 255, 0.18);
+}
+
+body.theme-aurora .se-related-chip {
+  background-color: rgba(124, 58, 237, 0.2);
+  border-color: rgba(233, 213, 255, 0.28);
+  color: #E9D5FF;
+}
+
+body.theme-aurora .se-related-chip:hover:not(.is-static) {
+  background-color: #7c3aed;
+  border-color: #67E8F9;
+  color: #FFFFFF;
+}
+
+body.theme-aurora .se-nav-bar {
+  border-top-color: rgba(233, 213, 255, 0.18);
+}
+
+body.theme-aurora .se-nav-btn {
+  border-color: rgba(233, 213, 255, 0.28);
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.theme-aurora .se-nav-btn:hover {
+  background-color: #7c3aed;
+  border-color: #67E8F9;
+  color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+  .skills-explorer-hint {
+    margin: -14px 0 20px;
+    font-size: 13px;
+  }
+
+  .skill-explorer-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .skill-explorer-dialog {
+    max-width: 100%;
+    max-height: 88vh;
+    padding: 22px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 18px 18px 0 0;
+  }
+
+  .se-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .se-nav-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+}
+
 
 
