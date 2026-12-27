@@ -1,0 +1,548 @@
+/* ==========================================================================
+   MOBILE & TABLET PERFORMANCE-FIRST UI (max-width: 1023px / 767px)
+   Desktop (>= 1024px) remains 100% untouched.
+   ========================================================================== */
+
+/* Bottom Navigation Dock — hidden on desktop */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Tablet & Mobile (<= 1023px): Disable WebGL Aurora canvas & use lightweight CSS gradient */
+@media (max-width: 1023px) {
+  body.theme-aurora .aurora-page-bg {
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba(124, 58, 237, 0.38) 0%, rgba(239, 68, 68, 0.16) 42%, transparent 72%),
+      radial-gradient(90% 45% at 85% 95%, rgba(138, 92, 255, 0.24) 0%, transparent 70%),
+      #070510;
+  }
+
+  .aurora-canvas {
+    display: none !important;
+  }
+
+  /* Ensure scroll-animated items are always visible without stalling on mobile */
+  .fade-in-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dedicated Mobile App-Like Experience (<= 767px) */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Remove heavy GPU backdrop filters & infinite animations on mobile */
+  .site-header,
+  .site-footer,
+  .extra-card,
+  .skill-category-card,
+  .cert-card,
+  .contact-form,
+  .tile-hover-overlay,
+  .indicator-pill,
+  .gradient-text__glow {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .gradient-text__glow {
+    display: none !important;
+  }
+
+  .portrait-outline-shape {
+    animation: none !important;
+  }
+
+  /* Compact Mobile Top Bar */
+  .site-header {
+    height: 56px;
+    background-color: rgba(7, 5, 16, 0.96);
+  }
+
+  body:not(.theme-aurora) .site-header {
+    background-color: rgba(251, 248, 204, 0.97);
+  }
+
+  .header-inner {
+    height: 56px;
+    padding: 0 18px;
+  }
+
+  .brand-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .mobile-toggle {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .mobile-toggle .bar {
+    width: 22px;
+    height: 2.5px;
+  }
+
+  .main-nav {
+    top: 56px;
+    padding: 16px 18px 20px;
+    gap: 14px;
+  }
+
+  /* Page container spacing */
+  .page-container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  /* Floating App-Style Bottom Navigation Dock */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 120;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: center;
+    padding: 6px 4px;
+    border-radius: 18px;
+    background-color: rgba(15, 11, 30, 0.95);
+    border: 1px solid rgba(233, 213, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  body:not(.theme-aurora) .mobile-bottom-nav {
+    background-color: rgba(251, 248, 204, 0.97);
+    border: 1px solid rgba(76, 29, 149, 0.22);
+    box-shadow: 0 8px 22px rgba(76, 29, 149, 0.14);
+  }
+
+  .mobile-bottom-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(233, 213, 255, 0.72);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-bottom-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .mobile-bottom-link.active {
+    color: #67E8F9;
+    background-color: rgba(124, 58, 237, 0.28);
+  }
+
+  body:not(.theme-aurora) .mobile-bottom-link {
+    color: rgba(76, 29, 149, 0.72);
+  }
+
+  body:not(.theme-aurora) .mobile-bottom-link.active {
+    color: #4c1d95;
+    background-color: rgba(76, 29, 149, 0.12);
+  }
+
+  /* Hero Section — Clean Mobile Card Stack */
+  .hero-section {
+    min-height: auto;
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    padding: 28px 0 36px;
+    gap: 24px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-intro {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 9.5vw, 44px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+  }
+
+  .hero-location {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .offset-btn-wrapper {
+    width: 100%;
+    display: block;
+  }
+
+  .btn-backing {
+    display: none;
+  }
+
+  .offset-btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 15px;
+    padding: 12px 20px;
+  }
+
+  .secondary-hero-btn {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 14px;
+    border: 1px solid rgba(233, 213, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  body:not(.theme-aurora) .secondary-hero-btn {
+    border-color: rgba(76, 29, 149, 0.28);
+    background-color: rgba(245, 238, 132, 0.3);
+  }
+
+  .hero-portrait-container {
+    width: 210px;
+    height: 210px;
+  }
+
+  .portrait-mask {
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+
+  .portrait-outline-shape,
+  .plus-decorations,
+  .diagonal-decorations {
+    display: none;
+  }
+
+  .profile-indicator {
+    bottom: 10px;
+  }
+
+  .indicator-pill {
+    padding: 4px 10px;
+  }
+
+  .indicator-name {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* Section Headings */
+  .section-heading-wrapper {
+    margin-bottom: 20px;
+  }
+
+  .oversized-heading {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .cert-heading {
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.15;
+  }
+
+  /* About & Timeline */
+  .about-lead,
+  .work-lead,
+  .skills-lead,
+  .cert-subtitle,
+  .contact-lead {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .about-text {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .timeline-track {
+    padding-left: 20px;
+    gap: 24px;
+  }
+
+  .timeline-role {
+    font-size: 17px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+  }
+
+  .extras-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .extra-card,
+  .skill-category-card {
+    padding: 18px;
+    border-radius: 12px;
+    background-color: rgba(18, 13, 34, 0.88);
+  }
+
+  body:not(.theme-aurora) .extra-card,
+  body:not(.theme-aurora) .skill-category-card {
+    background-color: rgba(245, 238, 132, 0.28);
+  }
+
+  /* Work / Projects */
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .project-card {
+    padding: 14px;
+    border-radius: 14px;
+    background-color: rgba(18, 13, 34, 0.85);
+    border: 1px solid rgba(233, 213, 255, 0.16);
+  }
+
+  body:not(.theme-aurora) .project-card {
+    background-color: rgba(245, 238, 132, 0.2);
+    border-color: rgba(76, 29, 149, 0.2);
+  }
+
+  .project-details {
+    padding-top: 14px;
+  }
+
+  .project-title {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .project-description {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .project-highlights li {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .tile-hover-overlay {
+    display: none;
+  }
+
+  /* Skills */
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cat-header h3 {
+    font-size: 17px;
+  }
+
+  .skill-badge {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  /* Certifications — Single-row Horizontal Filter Scroll */
+  .cert-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .cert-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .cert-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cert-filter-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cert-card {
+    padding: 16px;
+    border-radius: 14px;
+    background-color: rgba(18, 13, 34, 0.88);
+    gap: 12px;
+  }
+
+  .cert-issuer-badge {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+  }
+
+  .cert-card-title {
+    font-size: 16px;
+  }
+
+  .cert-action-btn,
+  .cert-copy-btn {
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .cert-card-actions {
+    width: 100%;
+  }
+
+  .cert-card-actions .cert-action-btn {
+    width: 100%;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 44px 0 28px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-card-backing {
+    display: none;
+  }
+
+  .contact-card-front {
+    border-radius: 14px;
+    padding: 6px;
+  }
+
+  .contact-social-icons {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .contact-social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .copy-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+
+  .contact-form {
+    padding: 18px;
+    border-radius: 14px;
+    background-color: rgba(18, 13, 34, 0.9);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    padding: 12px;
+  }
+
+  .send-message-btn {
+    min-height: 48px;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 24px 16px;
+    background-color: rgba(7, 5, 16, 0.95);
+  }
+
+  body:not(.theme-aurora) .site-footer {
+    background-color: var(--bg-color);
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .footer-right {
+    justify-content: center;
+  }
+
+  .theme-switch-btn {
+    min-height: 42px;
+    padding: 8px 18px;
+  }
+}
+
+/* Tablet Layout (768px – 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}

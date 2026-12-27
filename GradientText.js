@@ -82,7 +82,20 @@
       inner.appendChild(content);
     }
 
-    // Glow element for luminous bloom without duplicate text in layout
+    const isDesktop = window.matchMedia?.('(min-width: 1024px)').matches ?? true;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    // On mobile/tablet or reduced-motion, paint a crisp static gradient once with
+    // zero requestAnimationFrame loops and no GPU-expensive blur glow layer.
+    if (!isDesktop || reduce) {
+      root.style.setProperty(
+        '--gt-gradient',
+        `linear-gradient(${settings.angle}deg, ${settings.colors.join(', ')})`
+      );
+      return;
+    }
+
+    // Glow element for luminous bloom without duplicate text in layout (desktop only)
     let glowEl = inner.querySelector('.gradient-text__glow');
     if (glow > 0 && !glowEl) {
       glowEl = document.createElement('span');
@@ -92,7 +105,6 @@
       inner.appendChild(glowEl);
     }
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const state = {
       time: 0,
       inside: false,

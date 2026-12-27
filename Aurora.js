@@ -451,8 +451,43 @@ void main() {
     resize();
   }
 
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function isAuroraAllowed() {
+    return desktopQuery.matches && !reducedMotionQuery.matches;
+  }
+
   function initAllAuroras() {
-    document.querySelectorAll('.aurora-container').forEach(initAuroraElement);
+    if (!isAuroraAllowed()) {
+      document.querySelectorAll('.aurora-container').forEach((el) => {
+        if (el._auroraControl) el._auroraControl.setPaused(true);
+      });
+      return;
+    }
+
+    document.querySelectorAll('.aurora-container').forEach((el) => {
+      if (el.dataset.auroraInitialized === 'true') {
+        if (el._auroraControl) {
+          const isAuroraTheme = document.body.classList.contains('theme-aurora');
+          el._auroraControl.setPaused(!isAuroraTheme);
+        }
+      } else {
+        initAuroraElement(el);
+      }
+    });
+  }
+
+  const handleMediaChange = () => {
+    initAllAuroras();
+  };
+
+  if (desktopQuery.addEventListener) {
+    desktopQuery.addEventListener('change', handleMediaChange);
+    reducedMotionQuery.addEventListener('change', handleMediaChange);
+  } else if (desktopQuery.addListener) {
+    desktopQuery.addListener(handleMediaChange);
+    reducedMotionQuery.addListener(handleMediaChange);
   }
 
   if (document.readyState === 'loading') {
@@ -462,4 +497,5 @@ void main() {
   }
 
   window.initAurora = initAllAuroras;
+  window.isAuroraAllowed = isAuroraAllowed;
 })();

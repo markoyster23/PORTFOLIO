@@ -45,11 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Cinematic Scroll-Triggered Fade-In Transitions (IntersectionObserver)
+  // 3. Cinematic Scroll-Triggered Fade-In Transitions (Desktop only; instant render on mobile for smooth scrolling)
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  const isDesktopViewport = window.matchMedia('(min-width: 1024px)').matches;
+  if (!prefersReducedMotion && isDesktopViewport && 'IntersectionObserver' in window) {
     const animTargets = document.querySelectorAll(
-      '.section-heading-wrapper, .about-intro-box, .timeline-entry, .extra-card, .work-intro-box, .project-card, .skills-lead, .skill-category-card, .contact-card-frame, .contact-details-col'
+      '.section-heading-wrapper, .about-intro-box, .timeline-entry, .extra-card, .work-intro-box, .project-card, .skills-lead, .skill-category-card, .cert-subtitle, .cert-controls, .contact-card-frame, .contact-details-col'
     );
 
     animTargets.forEach((el) => {
@@ -85,9 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
     animTargets.forEach(el => scrollObserver.observe(el));
   }
 
-  // 4. Active Section Highlighting on Scroll
+  // 4. Active Section Highlighting on Scroll (Desktop Nav + Mobile Bottom Dock)
   const sections = document.querySelectorAll('section[id], header[id="top"]');
-  window.addEventListener('scroll', () => {
+  const mobileBottomLinks = document.querySelectorAll('.mobile-bottom-link');
+  let scrollTicking = false;
+
+  const updateActiveLinks = () => {
+    scrollTicking = false;
     let current = '';
     const scrollPos = window.scrollY + 200;
 
@@ -99,14 +104,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      const href = link.getAttribute('href').substring(1);
-      if (href === current || (current === 'hero' && href === 'top')) {
-        link.classList.add('active');
-      }
-    });
-  });
+    const syncLinks = (list) => {
+      list.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href').substring(1);
+        if (href === current || (current === 'hero' && href === 'top')) {
+          link.classList.add('active');
+        }
+      });
+    };
+
+    syncLinks(navLinks);
+    syncLinks(mobileBottomLinks);
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateActiveLinks);
+    }
+  }, { passive: true });
 
   // 3. Resume Button Interaction (Figma Pressed State; opens original PDF in new tab)
   const resumeBtn = document.getElementById('resumeBtn');
@@ -399,7 +416,8 @@ document.addEventListener('DOMContentLoaded', () => {
       themeSwitchLabel.textContent = isAurora ? 'Classic Theme' : 'Aurora Theme';
     }
     if (auroraBgEl && auroraBgEl._auroraControl) {
-      auroraBgEl._auroraControl.setPaused(!isAurora);
+      const allowed = typeof window.isAuroraAllowed === 'function' ? window.isAuroraAllowed() : true;
+      auroraBgEl._auroraControl.setPaused(!isAurora || !allowed);
     }
   }
 
