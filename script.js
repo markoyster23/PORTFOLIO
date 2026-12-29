@@ -368,32 +368,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Contact Form Submission
+  // 6. Contact Form Submission (Web3Forms Fetch API)
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+  if (contactForm && !contactForm.dataset.web3formsBound) {
+    contactForm.dataset.web3formsBound = 'true';
+    const submitBtn = contactForm.querySelector('#sendMessageBtn') || contactForm.querySelector('button[type="submit"]');
+    const btnLabel = submitBtn?.querySelector('.btn-label') || submitBtn?.querySelector('span');
+    const originalBtnText = btnLabel ? btnLabel.textContent : 'Send Message';
+    const accessKeyInput = contactForm.querySelector('input[name="access_key"]');
+
+    const setStatus = (message, type) => {
+      if (!formStatus) return;
+      formStatus.textContent = message;
+      formStatus.className = type ? `form-status ${type}` : 'form-status';
+    };
+
+    const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('senderName').value;
-      const email = document.getElementById('senderEmail').value;
-      const message = document.getElementById('messageBody').value;
 
-      // Construct mailto link as fallback & prompt feedback
-      const mailtoLink = `mailto:10328.markoyster@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nSender Email: ' + email)}`;
-      
-      if (formStatus) {
-        formStatus.textContent = 'Opening your email client... Thank you!';
-        formStatus.className = 'form-status success';
+      const name = document.getElementById('senderName')?.value.trim() || '';
+      const email = document.getElementById('senderEmail')?.value.trim() || '';
+      const message = document.getElementById('messageBody')?.value.trim() || '';
+      const accessKey = accessKeyInput?.value.trim() || '';
+
+      // Client-side validation for all three fields
+      if (!name) {
+        setStatus('Please enter your name.', 'error');
+        document.getElementById('senderName')?.focus();
+        return;
+      }
+      if (!email || !isValidEmail(email)) {
+        setStatus('Please enter a valid email address.', 'error');
+        document.getElementById('senderEmail')?.focus();
+        return;
+      }
+      if (!message) {
+        setStatus('Please enter your message.', 'error');
+        document.getElementById('messageBody')?.focus();
+        return;
+      }
+      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        setStatus('Form access key is not configured yet. Please add your Web3Forms key.', 'error');
+        showToast('Web3Forms access key missing.');
+        return;
       }
 
-      window.location.href = mailtoLink;
-      showToast('Opening default email client...');
-      contactForm.reset();
+      // Honeypot check
+      const botCheck = contactForm.querySelector('input[name="botcheck"]');
+      if (botCheck && botCheck.checked) {
+        return;
+      }
 
-      setTimeout(() => {
-        if (formStatus) formStatus.textContent = '';
-      }, 5000);
+      // Loading state
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Sending...';
+      setStatus('Sending your message...', 'sending');
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            Accept: 'application/json'
+          }
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.success) {
+          setStatus('Message sent successfully! Thank you for reaching out.', 'success');
+          showToast('Message delivered successfully!');
+          contactForm.reset();
+        } else {
+          const errorMsg = result.message || 'Unable to send your message right now. Please try again.';
+          setStatus(errorMsg, 'error');
+          showToast('Message could not be sent.');
+        }
+      } catch (err) {
+        setStatus('Network error. Please check your connection and try again.', 'error');
+        showToast('Network error. Please try again.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = originalBtnText;
+      }
     });
   }
 

@@ -772,28 +772,32 @@
             </div>
           </div>
 
-          <!-- Quick Interactive Message Sender -->
-          <form class="contact-form" id="contactForm">
+          <!-- Quick Interactive Message Sender (Web3Forms) -->
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" id="web3formsKey" value="12c00c79-ef85-424e-a8a9-f7a0a116ab16">
+            <input type="hidden" name="subject" value="New Portfolio Inquiry — Mark Oyster J">
+            <input type="hidden" name="from_name" value="Portfolio Contact Form">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true">
             <div class="form-group">
               <label for="senderName">Your Name</label>
-              <input type="text" id="senderName" required placeholder="e.g. Alex Morgan">
+              <input type="text" id="senderName" name="name" required placeholder="e.g. Alex Morgan" autocomplete="name">
             </div>
             <div class="form-group">
               <label for="senderEmail">Your Email</label>
-              <input type="email" id="senderEmail" required placeholder="alex@company.com">
+              <input type="email" id="senderEmail" name="email" required placeholder="alex@company.com" autocomplete="email">
             </div>
             <div class="form-group">
               <label for="messageBody">Message</label>
-              <textarea id="messageBody" rows="3" required placeholder="Let's build something together..."></textarea>
+              <textarea id="messageBody" name="message" rows="3" required placeholder="Let's build something together..."></textarea>
             </div>
-            <button type="submit" class="send-message-btn">
-              <span>Send Message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="submit" class="send-message-btn" id="sendMessageBtn">
+              <span class="btn-label">Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
             </button>
-            <div class="form-status" id="formStatus"></div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
