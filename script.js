@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animTargets.forEach((el) => {
       el.classList.add('fade-in-on-scroll');
-      
+
       // Subtle stagger delay for child items in grids
       if (el.classList.contains('project-card') || el.classList.contains('skill-category-card') || el.classList.contains('extra-card')) {
         const parent = el.parentElement;
